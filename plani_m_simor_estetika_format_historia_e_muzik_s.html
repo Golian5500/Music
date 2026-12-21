@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Studimi: Estetika & Format Muzikore</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF7F2',
+                        'cream-dark': '#F2ECE1',
+                        bordo: '#881337',
+                        'bordo-light': '#A8264C',
+                        'bordo-dark': '#660D28',
+                        ink: '#2C2A29',
+                        'ink-muted': '#5C5855',
+                        gold: '#B48A3E'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-tab { animation: fadeInSlide 0.3s ease-out forwards; }
+
+        .flashcard-inner {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+        .flashcard-front, .flashcard-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flashcard-back { transform: rotateY(180deg); }
+
+        @media print {
+            body { background-color: #ffffff !important; color: #000000 !important; }
+            .no-print { display: none !important; }
+            .tab-panel, .m2-panel { display: block !important; opacity: 1 !important; margin-bottom: 1.5rem; }
+            .shadow-sm, .shadow-md, .shadow-lg { box-shadow: none !important; border: 1px solid #d1d5db !important; }
+        }
+    </style>
+</head>
+<body class="bg-cream text-ink font-sans antialiased min-h-screen flex flex-col selection:bg-bordo selection:text-white">
+
+    <!-- Shiriti i sipërm dekorativ -->
+    <div class="h-1.5 w-full bg-gradient-to-r from-bordo-dark via-bordo to-gold no-print"></div>
+
+    <!-- Navigimi Kryesor: Ndërrimi mes Mësimit 1 dhe Mësimit 2 -->
+    <nav class="bg-white border-b border-cream-dark sticky top-0 z-30 shadow-sm no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-bordo text-white font-serif font-bold flex items-center justify-center text-sm shadow-sm">PS</span>
+                <span class="font-serif font-bold text-ink text-base sm:text-lg tracking-tight">Portal Studimi</span>
+            </div>
+
+            <div class="flex items-center gap-2 overflow-x-auto">
+                <button onclick="switchLesson('m1')" id="lesson-btn-m1" class="lesson-switcher px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-cream text-ink-muted hover:text-bordo border border-cream-dark whitespace-nowrap">
+                    Mësimi 1: Estetika & Arti
+                </button>
+                <button onclick="switchLesson('m2')" id="lesson-btn-m2" class="lesson-switcher px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-bordo text-white shadow-sm whitespace-nowrap">
+                    Mësimi 2: Struktura & Format Muzikore
+                </button>
+                <button onclick="switchLesson('m3')" id="lesson-btn-m3" class="lesson-switcher px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-cream text-ink-muted hover:text-bordo border border-cream-dark whitespace-nowrap">
+                    Mësimi 3: Historia e Muzikës
+                </button>
+                <button onclick="window.print()" class="ml-1 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cream-dark hover:bg-bordo hover:text-white text-ink text-xs font-semibold transition-all whitespace-nowrap">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                    Printo / PDF
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========================================================================= -->
+    <!-- MËSIMI 1: ESTETIKA, E BUKURA DHE ARTI                                     -->
+    <!-- ========================================================================= -->
+    <div id="lesson-m1" class="hidden flex-1">
+        <header class="bg-white border-b border-cream-dark">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bordo/10 text-bordo text-xs font-semibold tracking-wider uppercase mb-3">
+                    <span class="w-2 h-2 rounded-full bg-bordo"></span>
+                    Çmuarja dhe Vlerësimi Estetik–Artistik
+                </div>
+                <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-ink leading-tight mb-3">
+                    E Bukura, Estetika &amp; Arti
+                </h1>
+                <p class="text-ink-muted text-sm sm:text-base max-w-3xl leading-relaxed">
+                    Plan mësimor interaktiv me 3 faza (Evokimi, Realizimi i Kuptimit, Reflektimi), ushtrimin e analogjisë së lules dhe portofolin e shkrimit krijues.
+                </p>
+            </div>
+        </header>
+
+        <!-- Sub-navigimi i Mësimit 1 -->
+        <div class="bg-cream/95 backdrop-blur-md border-b border-cream-dark sticky top-[61px] z-20 no-print">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap gap-2 py-3">
+                <button onclick="switchTab('evokimi')" id="btn-evokimi" class="tab-btn flex-1 min-w-[140px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-bordo text-white shadow-sm">
+                    <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-xs">1</span>
+                    Evokimi (Lulja)
+                </button>
+                <button onclick="switchTab('kuptimi')" id="btn-kuptimi" class="tab-btn flex-1 min-w-[140px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-ink-muted hover:text-bordo border border-cream-dark">
+                    <span class="w-6 h-6 rounded-full bg-cream-dark text-ink flex items-center justify-center text-xs">2</span>
+                    Realizimi i Kuptimit
+                </button>
+                <button onclick="switchTab('reflektimi')" id="btn-reflektimi" class="tab-btn flex-1 min-w-[140px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-ink-muted hover:text-bordo border border-cream-dark">
+                    <span class="w-6 h-6 rounded-full bg-cream-dark text-ink flex items-center justify-center text-xs">3</span>
+                    Reflektimi &amp; Portofoli
+                </button>
+            </div>
+        </div>
+
+        <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+            <!-- Faza 1: Evokimi -->
+            <section id="panel-evokimi" class="tab-panel animate-tab space-y-6">
+                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-cream-dark">
+                    <h2 class="font-serif text-2xl font-bold text-ink mb-2">Analogjia e Lules: Çfarë e bën një njeri të bukur?</h2>
+                    <p class="text-sm text-ink-muted mb-6">Klikoni mbi secilin tipar të lules për të zbuluar kuptimin e tij simbolik për njeriun:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                        <div class="flex flex-col gap-2.5">
+                            <button onclick="selectFlowerTrait('ngjyra')" data-trait="ngjyra" class="flower-btn text-left px-4 py-3 rounded-xl border-2 border-bordo bg-bordo/5 text-bordo font-semibold text-sm flex justify-between">
+                                <span>1. Ngjyra e lules</span> <span>→</span>
+                            </button>
+                            <button onclick="selectFlowerTrait('forma')" data-trait="forma" class="flower-btn text-left px-4 py-3 rounded-xl border-2 border-cream-dark bg-cream text-ink font-semibold text-sm flex justify-between">
+                                <span>2. Forma e lules</span> <span>→</span>
+                            </button>
+                            <button onclick="selectFlowerTrait('aroma')" data-trait="aroma" class="flower-btn text-left px-4 py-3 rounded-xl border-2 border-cream-dark bg-cream text-ink font-semibold text-sm flex justify-between">
+                                <span>3. Aroma e saj</span> <span>→</span>
+                            </button>
+                            <button onclick="selectFlowerTrait('lloji')" data-trait="lloji" class="flower-btn text-left px-4 py-3 rounded-xl border-2 border-cream-dark bg-cream text-ink font-semibold text-sm flex justify-between">
+                                <span>4. Lloji i lules</span> <span>→</span>
+                            </button>
+                            <button onclick="selectFlowerTrait('rritja')" data-trait="rritja" class="flower-btn text-left px-4 py-3 rounded-xl border-2 border-cream-dark bg-cream text-ink font-semibold text-sm flex justify-between">
+                                <span>5. Procesi i rritjes</span> <span>→</span>
+                            </button>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-cream border border-cream-dark min-h-[200px] flex flex-col justify-center">
+                            <span class="text-xs font-bold uppercase tracking-wider text-bordo mb-2">Kuptimi simbolik</span>
+                            <h3 id="flower-title" class="font-serif text-xl font-bold text-ink mb-2">Ngjyra = Personaliteti</h3>
+                            <p id="flower-desc" class="text-sm text-ink-muted leading-relaxed">
+                                Ngjyra e lules është si <strong>personaliteti i një personi</strong> — është gjëja e parë që bie në sy dhe shpreh energjinë e karakterin e veçantë të tij.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Faza 2: Realizimi i Kuptimit -->
+            <section id="panel-kuptimi" class="tab-panel hidden space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border-t-4 border-bordo">
+                        <h3 class="font-serif text-xl font-bold text-ink mb-2">E Bukura</h3>
+                        <p class="text-sm text-ink-muted leading-relaxed">Aftësia e një personi ose objekti për të na dhënë kënaqësi shpirtërore dhe intelektuale. Ka tri cilësi: <strong>masa, drejtpeshimi dhe harmonia</strong>.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border-t-4 border-gold">
+                        <h3 class="font-serif text-xl font-bold text-ink mb-2">Estetika</h3>
+                        <p class="text-sm text-ink-muted leading-relaxed">Nga greqishtja <em>aisthētikós</em> (ndjenjë, ndjeshmëri). Si disiplinë e veçantë u shfaq në shek. XVIII nga <strong>Aleksandër Baumgarten</strong>.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border-t-4 border-ink">
+                        <h3 class="font-serif text-xl font-bold text-ink mb-2">Arti</h3>
+                        <p class="text-sm text-ink-muted leading-relaxed">Forma e pasqyrimit krijues të botës nëpërmjet figurave dhe mjeteve artistike. Baza e bukurisë së artit është <strong>mjeshtëria artistike</strong>.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-cream-dark">
+                    <h3 class="font-serif text-xl font-bold text-ink mb-3">Si trajtohet aspekti estetik në një vepër arti?</h3>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-ink list-disc list-inside">
+                        <li>Vendosja kohore e veprës</li>
+                        <li>Kuptimi historiko-shoqëror</li>
+                        <li>Mjetet shprehëse</li>
+                        <li>Gjinia së cilës i përket</li>
+                        <li>Stili</li>
+                        <li>Lloji</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Faza 3: Reflektimi -->
+            <section id="panel-reflektimi" class="tab-panel hidden space-y-6">
+                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-cream-dark">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h2 class="font-serif text-2xl font-bold text-ink">Portofoli: Thellim njohurish</h2>
+                        <span id="save-status" class="opacity-0 transition-opacity px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">U ruajt automatikisht!</span>
+                    </div>
+                    <p class="text-sm text-ink-muted mb-4">Shkruani 3–4 rreshta ku të shprehni përjetimin tuaj artistik: <em>"Kjo këngë më pëlqen, sepse..."</em></p>
+                    <textarea id="creative-writing" rows="4" placeholder="Shkruani këtu mendimet tuaja..." class="w-full rounded-xl border border-cream-dark bg-cream p-4 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-bordo/40"></textarea>
+                    <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-4 text-xs text-ink-muted font-medium">
+                            <span id="line-counter">Rreshta: 0 / 4</span>
+                            <span id="char-counter">Karaktere: 0</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="clearReflection()" class="px-4 py-2 rounded-xl bg-cream-dark hover:bg-rose-100 text-ink text-xs font-semibold transition-all">Fshij</button>
+                            <button onclick="saveReflection()" class="px-4 py-2 rounded-xl bg-bordo hover:bg-bordo-dark text-white text-xs font-semibold transition-all shadow-sm">Ruaj Shënimin</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MËSIMI 2: STRUKTURA, FORMA DHE FORMAT 1-2-3-PJESËSHE MUZIKORE             -->
+    <!-- ========================================================================= -->
+    <div id="lesson-m2" class="flex-1">
+        <header class="bg-white border-b border-cream-dark">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bordo/10 text-bordo text-xs font-semibold tracking-wider uppercase mb-3">
+                    <span class="w-2 h-2 rounded-full bg-bordo"></span>
+                    Gjuha dhe Komunikimi Artistik • Format Muzikore
+                </div>
+                <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-ink leading-tight mb-3">
+                    Struktura, Forma &amp; Format 1–2–3-Pjesëshe
+                </h1>
+                <p class="text-ink-muted text-sm sm:text-base max-w-3xl leading-relaxed">
+                    Udhëzues i detajuar studimi me të gjitha konceptet, skemat, shembujt, 15 kartelat e rrotullueshme (flashcards) dhe kuizin interaktiv me 10 pyetje.
+                </p>
+            </div>
+        </header>
+
+        <!-- Sub-navigimi i Mësimit 2 -->
+        <div class="bg-cream/95 backdrop-blur-md border-b border-cream-dark sticky top-[61px] z-20 no-print">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-2 py-3 overflow-x-auto">
+                <button onclick="switchM2Tab('teori')" id="m2-btn-teori" class="m2-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-bordo text-white shadow-sm whitespace-nowrap">
+                    1. Teoria &amp; Format
+                </button>
+                <button onclick="switchM2Tab('flashcards')" id="m2-btn-flashcards" class="m2-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-ink-muted hover:text-bordo border border-cream-dark whitespace-nowrap">
+                    2. Flashcards (15)
+                </button>
+                <button onclick="switchM2Tab('kuiz')" id="m2-btn-kuiz" class="m2-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-ink-muted hover:text-bordo border border-cream-dark whitespace-nowrap">
+                    3. Kuizi (10 pyetje)
+                </button>
+            </div>
+        </div>
+
+        <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+            <!-- Nën-skeda 1: Teoria -->
+            <section id="m2-panel-teori" class="m2-panel animate-tab space-y-6">
+                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-cream-dark space-y-4">
+                    <h2 class="font-serif text-2xl font-bold text-ink">1. Struktura Muzikore &amp; Elementet Bazë</h2>
+                    <ul class="space-y-2 text-sm text-ink list-disc list-inside leading-relaxed">
+                        <li><strong>Tema muzikore:</strong> fragment i vogël melodiko-ritmik, i formuar të paktën nga 2 tinguj muzikorë, me ritëm të përcaktuar dhe i dallueshëm në kujtesë.</li>
+                        <li><strong>Ritmi:</strong> karakterizohet nga goditja/vazhdueshmëria, koha dhe theksi.</li>
+                        <li><strong>Akordi &amp; Harmonia:</strong> akordi është bashkëtingëllimi i tri ose më shumë notave; harmonia është mënyra si ndërtohen e ndjekin akordet njëri-tjetrin.</li>
+                        <li><strong>Parimet e formës:</strong> përsëritja e njëjtë, përsëritja e ndryshuar (A' A'' A''') dhe kontrasti (i plotë ose i pjesshëm).</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-cream-dark space-y-4">
+                    <h2 class="font-serif text-2xl font-bold text-ink">2. Format 1–2–3-Pjesëshe &amp; Uvertura</h2>
+                    <ul class="space-y-2 text-sm text-ink list-disc list-inside leading-relaxed">
+                        <li><strong>Forma njëpjesëshe (A–A–A):</strong> e thjeshtë, parapëlqehet në muzikë vokale. Shembull: balada <em>"Ja pranvera"</em> (Francesco Landini).</li>
+                        <li><strong>Forma dypjesëshe (A–B):</strong> përbëhet nga dy melodi të ndryshme. Shembull: <em>"Madrigali, festë maji"</em> (Thomas Morley).</li>
+                        <li><strong>Forma trepjesëshe (A–B–A):</strong> tre pjesë simetrike. Shembull: <em>"Minuet"</em>, Kuintet Nr. 11 (Luigi Boccherini).</li>
+                        <li><strong>Uvertura ("Kalorësi i shndritshëm", F. V. Suppé):</strong> luhet para se të hapen perdet e skenës. Pjesa A hapet me tromba; Pjesa B me stil cigan dhe violina; Pjesa C është marsh në kohën 6/8; Pjesa D në tonalitet minor të ëmbël.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Nën-skeda 2: Flashcards -->
+            <section id="m2-panel-flashcards" class="m2-panel hidden space-y-4">
+                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-cream-dark">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                        <div>
+                            <h2 class="font-serif text-2xl font-bold text-ink">Kartela Përsëritjeje (15 Flashcards)</h2>
+                            <p class="text-sm text-ink-muted">Klikoni mbi secilën kartelë për të parë përgjigjen e saktë.</p>
+                        </div>
+                        <button onclick="flipAllFlashcards()" class="px-3.5 py-2 rounded-xl bg-cream-dark hover:bg-bordo hover:text-white text-ink text-xs font-semibold transition-all">
+                            Kthe / Mbyll të gjitha
+                        </button>
+                    </div>
+                    <div id="m2-flashcards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+            </section>
+
+            <!-- Nën-skeda 3: Kuizi -->
+            <section id="m2-panel-kuiz" class="m2-panel hidden space-y-4">
+                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-cream-dark">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <div>
+                            <h2 class="font-serif text-2xl font-bold text-ink">Kuizi Interaktiv (10 Pyetje)</h2>
+                            <p class="text-sm text-ink-muted">Testoni njohuritë tuaja para pyetjeve të profesorit.</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span id="quiz-score" class="px-3.5 py-1.5 rounded-lg bg-bordo/10 text-bordo font-bold text-sm">Rezultati: 0 / 10</span>
+                            <button onclick="resetQuiz()" class="px-3.5 py-1.5 rounded-lg bg-cream-dark hover:bg-bordo hover:text-white text-ink text-xs font-semibold transition-all">Rifillo</button>
+                        </div>
+                    </div>
+                    <!-- Shiriti i ecurisë së kuizit -->
+                    <div class="w-full h-2.5 bg-cream-dark rounded-full overflow-hidden mb-6">
+                        <div id="quiz-progress-bar" class="h-full bg-bordo transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <div id="quiz-container" class="space-y-4"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MËSIMI 3: HISTORIA E MUZIKËS (PIKAT KRYESORE)                             -->
+    <!-- ========================================================================= -->
+    <div id="lesson-m3" class="hidden flex-1">
+        <header class="bg-white border-b border-cream-dark">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bordo/10 text-bordo text-xs font-semibold tracking-wider uppercase mb-3">
+                    <span class="w-2 h-2 rounded-full bg-bordo"></span>
+                    Përmbledhje e Shpejtë • Pikat Kryesore
+                </div>
+                <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-ink leading-tight mb-3">
+                    Historia e Muzikës (Pikat Kryesore)
+                </h1>
+                <p class="text-ink-muted text-sm sm:text-base max-w-3xl leading-relaxed">
+                    Përmbledhje koncize e periudhave kryesore nga Mesjeta e Hershme deri te Baroku, e strukturuar me pika kryesore për rishikim të shpejtë.
+                </p>
+            </div>
+        </header>
+
+        <!-- Filtrimi i shpejtë sipas periudhës -->
+        <div class="bg-cream/95 backdrop-blur-md border-b border-cream-dark sticky top-[61px] z-20 no-print">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div class="flex space-x-1.5 overflow-x-auto">
+                    <button onclick="filterM3Period('all')" id="m3-filter-all" class="m3-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-bordo text-white shadow-sm whitespace-nowrap">
+                        Të gjitha
+                    </button>
+                    <button onclick="filterM3Period('p1')" id="m3-filter-p1" class="m3-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-ink-muted hover:text-bordo border border-cream-dark whitespace-nowrap">
+                        1. Mesjeta e Hershme
+                    </button>
+                    <button onclick="filterM3Period('p2')" id="m3-filter-p2" class="m3-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-ink-muted hover:text-bordo border border-cream-dark whitespace-nowrap">
+                        2. Mesjeta (XI–XV)
+                    </button>
+                    <button onclick="filterM3Period('p3')" id="m3-filter-p3" class="m3-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-ink-muted hover:text-bordo border border-cream-dark whitespace-nowrap">
+                        3. Rilindja
+                    </button>
+                    <button onclick="filterM3Period('p4')" id="m3-filter-p4" class="m3-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-ink-muted hover:text-bordo border border-cream-dark whitespace-nowrap">
+                        4. Baroku
+                    </button>
+                    <button onclick="filterM3Period('p5')" id="m3-filter-p5" class="m3-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-ink-muted hover:text-bordo border border-cream-dark whitespace-nowrap">
+                        5. Bah &amp; Hendel
+                    </button>
+                </div>
+                <input type="text" id="m3-search" oninput="searchM3()" placeholder="Kërko (p.sh. Vivaldi, Bah, polifonia)..." class="px-3.5 py-2 rounded-xl border border-cream-dark bg-white text-xs sm:text-sm text-ink focus:outline-none focus:ring-2 focus:ring-bordo/30 w-full md:w-64">
+            </div>
+        </div>
+
+        <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+            <!-- 1. Muzika në Mesjetën e Hershme -->
+            <article data-period="p1" class="m3-card animate-tab bg-white rounded-2xl p-6 sm:p-8 shadow-sm border-l-4 border-bordo">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink">1. Muzika në Mesjetën e Hershme</h2>
+                    <span class="px-3 py-1 rounded-full bg-bordo/10 text-bordo text-xs font-bold">Shek. V–X</span>
+                </div>
+                <ul class="space-y-2.5 text-sm sm:text-base text-ink list-disc list-inside leading-relaxed">
+                    <li><strong>Periudha:</strong> nga rënia e Perandorisë Romake (476) deri në zbulimin e Amerikës (1492); dominohej nga kisha dhe feudalizmi.</li>
+                    <li><strong>Kënga gregoriane (Korali gregorian):</strong> mori emrin nga Papa Gregori i Madh (590–604); këngë monofonike, në latinisht, pa shoqërim instrumental, e shkruar me <em>neuma</em> (shenja).</li>
+                    <li><strong>Guido D'Areco (shek. XI):</strong> krijoi sistemin e shkrimit të notave me katër vija paralele horizontale.</li>
+                </ul>
+            </article>
+
+            <!-- 2. Muzika në Mesjetë -->
+            <article data-period="p2" class="m3-card animate-tab bg-white rounded-2xl p-6 sm:p-8 shadow-sm border-l-4 border-gold">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink">2. Muzika në Mesjetë</h2>
+                    <span class="px-3 py-1 rounded-full bg-gold/15 text-ink text-xs font-bold">Shek. XI–XV</span>
+                </div>
+                <ul class="space-y-2.5 text-sm sm:text-base text-ink list-disc list-inside leading-relaxed">
+                    <li><strong>Ndarja:</strong> muzikë <strong>kishtare</strong> (nëpër kisha) dhe muzikë <strong>laike</strong> (në kështjella, sheshe, pallate).</li>
+                    <li><strong>Polifonia:</strong> këndimi i dy ose më shumë zërave njëkohësisht; forma e parë ishte <em>organum</em>. Notat kaluan nga neumat në <em>tetragram</em> (nota katrore).</li>
+                    <li><strong>Shkollat kryesore:</strong> <em>Notre Dame</em> në Paris (Leonin dhe Perotin) dhe shkolla franko-flamande. <em>Arti i Ri</em> (Ars Nova) – Filip de Vitri.</li>
+                    <li><strong>Muzikantët laikë:</strong> <em>trubadurët</em> (jug i Francës), <em>truverët</em> (veri i Francës), <em>minezingerët</em> (Gjermani). Instrumentet: <em>liuti, kitara, viella, tromba, korno</em>.</li>
+                </ul>
+            </article>
+
+            <!-- 3. Kultura Muzikore në Rilindje -->
+            <article data-period="p3" class="m3-card animate-tab bg-white rounded-2xl p-6 sm:p-8 shadow-sm border-l-4 border-emerald-700">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink">3. Kultura Muzikore në Rilindje</h2>
+                    <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Shek. XV–XVI</span>
+                </div>
+                <ul class="space-y-2.5 text-sm sm:text-base text-ink list-disc list-inside leading-relaxed">
+                    <li><strong>Lëvizja humaniste:</strong> interes për njeriun, shkencën dhe artin antik greko-romak.</li>
+                    <li><strong>Zhvillimi i polifonisë vokale</strong> dhe fillimi i shënimit të emrit të kompozitorit në partiturë.</li>
+                    <li><strong>Shkolla kryesore:</strong> <em>Shkolla flamande</em> (Gijom Dyfe, Zhoskin de Pre, Johan Okigem), <em>Shkolla romane</em> (Xhovani Pierluixhi Palestrina – <em>a cappella</em>), <em>Shkolla veneciane</em> (Andrea dhe Xhovani Gabrieli – shtuan instrumente).</li>
+                    <li><strong>Madrigali:</strong> gjini polifonike me 3–6 zëra, me tekste nga poetët e Rilindjes.</li>
+                    <li><strong>Muzika instrumentale:</strong> filloi të pavarësohet (organo, klavicembal, liut, violë, violinë). <em>Korali</em> protestant në gjermanisht (Reforma e Martin Luterit).</li>
+                </ul>
+            </article>
+
+            <!-- 4. Kultura Muzikore në Barok -->
+            <article data-period="p4" class="m3-card animate-tab bg-white rounded-2xl p-6 sm:p-8 shadow-sm border-l-4 border-indigo-700">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink">4. Kultura Muzikore në Barok</h2>
+                    <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">1600–1750</span>
+                </div>
+                <ul class="space-y-2.5 text-sm sm:text-base text-ink list-disc list-inside leading-relaxed">
+                    <li><strong>Stil madhështor, luksoz dhe ekstravagant;</strong> pallatet dhe katedralet u bënë qendra kulturore.</li>
+                    <li><strong>Gjini të reja:</strong> <em>opera, oratorio, koncerti, sonata, suita</em>. Formimi i orkestrave të para; zhvillimi i violinës (<em>Antonio Stradivari</em>).</li>
+                    <li><strong>Antonio Vivaldi (1678–1741):</strong> mjeshtër i <em>konçerto groso</em> dhe violinës; vepra më e njohur: <strong>"Katër stinët"</strong>.</li>
+                    <li><strong>Lindja e operës (melodrama):</strong> në fund të shek. XVI në Firence (<em>Camerata fiorentina</em>). Opera e parë <em>Dafne</em> (1594), më pas <em>Euridiçe</em> (Jakopo Peri &amp; Xhulio Kaçini) dhe <em>Orfeu</em> e <strong>Klaudio Monteverdit</strong> (1567–1643).</li>
+                </ul>
+            </article>
+
+            <!-- 5. Kompozitorët e Barokut: J. S. Bah dhe Zh. F. Hendel -->
+            <article data-period="p5" class="m3-card animate-tab bg-white rounded-2xl p-6 sm:p-8 shadow-sm border-l-4 border-bordo-dark">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink">5. Kompozitorët e Barokut: J. S. Bah dhe Zh. F. Hendel</h2>
+                    <span class="px-3 py-1 rounded-full bg-bordo/10 text-bordo text-xs font-bold">1685–1759</span>
+                </div>
+                <ul class="space-y-2.5 text-sm sm:text-base text-ink list-disc list-inside leading-relaxed">
+                    <li><strong>Oratorio:</strong> formë muzikore dramatike me subjekt kishtar, pa skenografi e kostume (Xhakomo Karisimi, më pas Bah dhe Hendel).</li>
+                    <li><strong>Johan Sebastian Bah (1685–1750):</strong> lindi në Ajzenah, punoi në Vajmar, Koten dhe Lajpcig (<em>Shkolla e Shën Tomasos</em>). Arriti kulmin e <em>polifonisë</em> dhe <em>fugës</em>. Vepra: <em>Koncertet brandenburgeze</em>, <em>Tokata dhe fuga në D minor</em>, kantata, oratorio, mesha.</li>
+                    <li><strong>Zhorzh Frederik Hendel (1685–1759):</strong> lindi në Gjermani, u formua në Itali, punoi si dirigjent në Londër. I dha oratorios karakter dramatik e madhështor me kore të pasura. Vepra e parë italiane në Londër: <em>"Rinaldo"</em> (1711).</li>
+                </ul>
+            </article>
+        </main>
+    </div>
+
+    <footer class="bg-white border-t border-cream-dark py-6 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink-muted">
+            <div><strong class="text-bordo">Portal Studimi</strong> • Estetika, Format & Historia e Muzikës</div>
+            <div>Punon 100% offline • Përshtatur për printim</div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== NDËRRIMI I MËSIMEVE =====
+        function switchLesson(lesson) {
+            const lessons = ['m1', 'm2', 'm3'];
+            lessons.forEach(id => {
+                const panel = document.getElementById('lesson-' + id);
+                const btn = document.getElementById('lesson-btn-' + id);
+                if (!panel || !btn) return;
+                if (id === lesson) {
+                    panel.classList.remove('hidden');
+                    btn.className = "lesson-switcher px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-bordo text-white shadow-sm whitespace-nowrap";
+                } else {
+                    panel.classList.add('hidden');
+                    btn.className = "lesson-switcher px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-cream text-ink-muted hover:text-bordo border border-cream-dark whitespace-nowrap";
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ===== FILTRIMI I PERIUDHAVE PËR MËSIMIN 3 =====
+        function filterM3Period(period) {
+            document.querySelectorAll('.m3-card').forEach(card => {
+                if (period === 'all' || card.dataset.period === period) {
+                    card.classList.remove('hidden');
+                    card.classList.remove('animate-tab');
+                    void card.offsetWidth;
+                    card.classList.add('animate-tab');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            document.querySelectorAll('.m3-filter-btn').forEach(btn => {
+                btn.className = "m3-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-ink-muted hover:text-bordo border border-cream-dark whitespace-nowrap";
+            });
+            const activeBtn = document.getElementById('m3-filter-' + period);
+            if (activeBtn) {
+                activeBtn.className = "m3-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-bordo text-white shadow-sm whitespace-nowrap";
+            }
+        }
+
+        function searchM3() {
+            const q = (document.getElementById('m3-search')?.value || '').toLowerCase().trim();
+            document.querySelectorAll('.m3-card').forEach(card => {
+                const match = card.textContent.toLowerCase().includes(q);
+                card.classList.toggle('hidden', !match);
+            });
+        }
+
+        function flipAllFlashcards() {
+            const cards = document.querySelectorAll('#m2-flashcards-grid .flashcard');
+            const anyUnflipped = Array.from(cards).some(c => !c.classList.contains('flipped'));
+            cards.forEach(c => c.classList.toggle('flipped', anyUnflipped));
+        }
+
+        // ===== MËSIMI 1 JS =====
+        const flowerTraits = {
+            ngjyra: { title: "Ngjyra = Personaliteti", desc: "Ngjyra e lules është si <strong>personaliteti i një personi</strong> — është gjëja e parë që bie në sy dhe shpreh energjinë e karakterin e veçantë të tij." },
+            forma: { title: "Forma = Besimi", desc: "Forma e saj është si <strong>besimi që ky person transmeton te ne</strong> — mënyra se si prezantohet dhe na bën të ndihemi të sigurt pranë tij." },
+            aroma: { title: "Aroma = Atmosfera", desc: "Aroma e saj është si <strong>atmosfera që e rrethon këtë person</strong> — ndjesia e mirë apo e ngrohtë që lë pas kur është pranë nesh." },
+            lloji: { title: "Lloji i lules = Individualiteti", desc: "Lloji i lules paraqet <strong>individualitetin e këtij personi</strong> — veçantinë e tij të papërsëritshme në krahasim me të tjerët." },
+            rritja: { title: "Procesi i rritjes = Historia e personit", desc: "Procesi i rritjes së saj ngjason me <strong>historinë e këtij personi</strong> — përvojat, sfidat dhe formimin që e kanë bërë atë që është sot." }
+        };
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            const active = document.getElementById('panel-' + tabId);
+            active.classList.remove('hidden'); active.classList.remove('animate-tab'); void active.offsetWidth; active.classList.add('animate-tab');
+
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.className = "tab-btn flex-1 min-w-[140px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-ink-muted hover:text-bordo border border-cream-dark";
+                b.querySelector('span').className = "w-6 h-6 rounded-full bg-cream-dark text-ink flex items-center justify-center text-xs";
+            });
+            const ab = document.getElementById('btn-' + tabId);
+            ab.className = "tab-btn flex-1 min-w-[140px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-bordo text-white shadow-sm";
+            ab.querySelector('span').className = "w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-xs";
+        }
+
+        function selectFlowerTrait(key) {
+            const d = flowerTraits[key]; if (!d) return;
+            document.getElementById('flower-title').textContent = d.title;
+            document.getElementById('flower-desc').innerHTML = d.desc;
+            document.querySelectorAll('.flower-btn').forEach(btn => {
+                btn.className = btn.getAttribute('data-trait') === key
+                    ? "flower-btn text-left px-4 py-3 rounded-xl border-2 border-bordo bg-bordo/5 text-bordo font-semibold text-sm flex justify-between"
+                    : "flower-btn text-left px-4 py-3 rounded-xl border-2 border-cream-dark bg-cream text-ink font-semibold text-sm flex justify-between";
+            });
+        }
+
+        const textarea = document.getElementById('creative-writing');
+        const STORAGE_KEY = 'estetika_portofol_reflektimi';
+        function updateCounters() {
+            if (!textarea) return;
+            const t = textarea.value;
+            const lineCounter = document.getElementById('line-counter');
+            const charCounter = document.getElementById('char-counter');
+            if (lineCounter) lineCounter.textContent = `Rreshta: ${t.trim() === '' ? 0 : t.split('\n').length} / 4`;
+            if (charCounter) charCounter.textContent = `Karaktere: ${t.length}`;
+        }
+        function saveReflection() {
+            if (!textarea) return;
+            try {
+                localStorage.setItem(STORAGE_KEY, textarea.value);
+                const s = document.getElementById('save-status');
+                if (s) {
+                    s.classList.remove('opacity-0');
+                    setTimeout(() => s.classList.add('opacity-0'), 2000);
+                }
+            } catch (e) {}
+        }
+        function clearReflection() {
+            if (!textarea) return;
+            textarea.value = '';
+            updateCounters();
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        }
+        if (textarea) {
+            textarea.addEventListener('input', updateCounters);
+        }
+
+        // ===== MËSIMI 2 SUB-TABS =====
+        function switchM2Tab(tabId) {
+            document.querySelectorAll('.m2-panel').forEach(p => p.classList.add('hidden'));
+            const active = document.getElementById('m2-panel-' + tabId);
+            active.classList.remove('hidden'); active.classList.remove('animate-tab'); void active.offsetWidth; active.classList.add('animate-tab');
+
+            document.querySelectorAll('.m2-tab-btn').forEach(b => {
+                b.className = "m2-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-ink-muted hover:text-bordo border border-cream-dark whitespace-nowrap";
+            });
+            document.getElementById('m2-btn-' + tabId).className = "m2-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-bordo text-white shadow-sm whitespace-nowrap";
+        }
+
+        // ===== 15 FLASHCARDS PËR MËSIMIN 2 =====
+        const m2Flashcards = [
+            { q: "Çfarë është tema muzikore?", a: "Një fragment i vogël melodiko-ritmik, i formuar të paktën nga 2 tinguj muzikorë, me ritëm të përcaktuar, i dallueshëm dhe që zë vend në kujtesë." },
+            { q: "Cilat janë 3 karakteristikat e ritmit?", a: "Goditja ose vazhdueshmëria, koha dhe theksi." },
+            { q: "Çfarë është akordi?", a: "Bashkëtingëllimi i tri ose më shumë notave." },
+            { q: "Çfarë është harmonia?", a: "Mënyra se si janë ndërtuar akordet dhe si e ndjekin njëri-tjetrin." },
+            { q: "Cilat janë 3 parimet e ndërtimit të formave muzikore?", a: "Përsëritja e njëjtë, përsëritja e ndryshuar dhe kontrasti (i plotë ose i pjesshëm)." },
+            { q: "Si përdoren shkronjat e mëdha vs të vogla në skematizim?", a: "Shkronja të mëdha (A, B, C) për fraza të gjata; shkronja të vogla (a, b, c) për fraza të shkurtra." },
+            { q: "Çfarë tregon skema A' A'' A'''?", a: "Një melodi të plotë që përsëritet disa herë, por me ndryshime të vogla (përsëritje e pjesshme)." },
+            { q: "Çfarë është balada (te forma njëpjesëshe)?", a: "Formë e këngës tregimtare (narrative) italiane e shek. XIII–XV. NUK ka lidhje me vallen apo formën instrumentale të viteve 1800." },
+            { q: "Pse forma njëpjesëshe parapëlqehet në muzikë vokale?", a: "Sepse ka kujtesë të thjeshtë/shpejtë; në muzikë instrumentale mund të krijojë monotoni." },
+            { q: "Kush e kompozoi baladën 'Ja pranvera' (Ecco la Primavera)?", a: "Francesco Landini (Firence, 1325–1397)." },
+            { q: "Kush e kompozoi 'Madrigali, festë maji' (formë dypjesëshe)?", a: "Thomas Morley (T. Marli). Shumë kërcime instrumentale të shek. XVI–XVII janë në këtë formë." },
+            { q: "Kush e kompozoi 'Minuet' (Kuintet Nr. 11, formë trepjesëshe)?", a: "Luigi Boccherini (L. Bokerini)." },
+            { q: "Çfarë është uvertura?", a: "Pjesë muzikore që luhet përpara se të hapen perdet e skenës; paraqet karakterin e veprës dhe transmeton atmosferën e saj." },
+            { q: "Në çfarë kohe është marshi te Pjesa C e Uverturës 'Kalorësi i shndritshëm'?", a: "Në kohën 6/8, ku dy trombat luajnë melodinë të shoqëruara nga orkestra." },
+            { q: "Si ndryshon Pjesa D te Uvertura e F. V. Suppé?", a: "Melodia vazhdon nga violinat në tonalitetin minor të ëmbël dhe të qetë." }
+        ];
+
+        function renderFlashcards() {
+            const grid = document.getElementById('m2-flashcards-grid');
+            if (!grid) return;
+            grid.innerHTML = m2Flashcards.map((c, i) => `
+                <div class="flashcard cursor-pointer h-40 [perspective:1000px]" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner relative w-full h-full">
+                        <div class="flashcard-front absolute inset-0 p-4 rounded-xl bg-cream border-2 border-cream-dark flex flex-col justify-between">
+                            <span class="text-[11px] font-bold text-bordo uppercase">Kartela ${i + 1}</span>
+                            <p class="font-serif font-bold text-ink text-sm leading-snug">${c.q}</p>
+                            <span class="text-[11px] text-ink-muted text-right">Kliko ↻</span>
+                        </div>
+                        <div class="flashcard-back absolute inset-0 p-4 rounded-xl bg-bordo text-white flex flex-col justify-center">
+                            <p class="text-xs sm:text-sm leading-relaxed">${c.a}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ===== KUIZI INTERAKTIV (10 PYETJE) =====
+        const quizData = [
+            { q: "1. Nga sa tinguj muzikorë (të paktën) formohet një temë muzikore?", opts: ["Të paktën dy tinguj", "Të paktën tre tinguj", "Një tingull i vetëm i gjatë"], correct: 0, exp: "Tema muzikore është një fragment i vogël melodiko-ritmik i formuar të paktën nga dy tinguj muzikorë." },
+            { q: "2. Çfarë është akordi?", opts: ["Shpejtësia e pjesës muzikore", "Bashkëtingëllimi i tri ose më shumë notave", "Përsëritja e së njëjtës strofë"], correct: 1, exp: "Akordi është bashkëtingëllimi i tri ose më shumë notave." },
+            { q: "3. Për çfarë përdoren shkronjat e vogla të shtypit (a, b, c) në skematizimin e formës?", opts: ["Për fraza të gjata", "Për fraza të shkurtra", "Vetëm për muzikën vokale"], correct: 1, exp: "Shkronjat e mëdha (A, B, C) përdoren për fraza të gjata, ndërsa të voglat (a, b, c) për fraza të shkurtra." },
+            { q: "4. Çfarë tregon skema A' A'' A'''?", opts: ["Përsëritje të njëjtë", "Kontrast të plotë", "Përsëritje të pjesshme (me ndryshime të vogla)"], correct: 2, exp: "Kur materiali muzikor përsëritet me ndonjë ndryshim të vogël, shkronjat shënohen me apostrofë: A' A'' A'''." },
+            { q: "5. Balada (te forma njëpjesëshe) është një formë e këngës tregimtare:", opts: ["Instrumentale e viteve 1800", "Italiane e shek. XIII–XV", "Franceze e shek. XVIII"], correct: 1, exp: "Balada është këngë tregimtare (narrative) italiane e shek. XIII–XV dhe NUK ka lidhje me vallen apo formën e viteve 1800." },
+            { q: "6. Cila vepër është shembull i formës dypjesëshe në librin mësimor?", opts: ["'Madrigali, festë maji' (T. Morley)", "'Ja pranvera' (F. Landini)", "'Minuet' (L. Boccherini)"], correct: 0, exp: "'Madrigali, festë maji' (Now is the month of Maying) nga Thomas Morley është shembulli i formës dypjesëshe." },
+            { q: "7. Në cilën formë është 'Minuet' (Kuintet Nr. 11) nga Luigi Boccherini?", opts: ["Njëpjesëshe", "Dypjesëshe", "Trepjesëshe (A–B–A)"], correct: 2, exp: "Minuet i Boccherini është shembulli i formës trepjesëshe simetrike A–B–A." },
+            { q: "8. Kur luhet uvertura?", opts: ["Në fund të operës", "Përpara se të hapen perdet e skenës", "Vetëm në mes të aktit të dytë"], correct: 1, exp: "Uvertura luhet përpara se të hapen perdet e skenës për të paraqitur karakterin dhe atmosferën e veprës." },
+            { q: "9. Me cilin grup instrumentesh hapet Pjesa A e Uverturës 'Kalorësi i shndritshëm'?", opts: ["Grupi i trombave", "Violinat", "Klarineta"], correct: 0, exp: "Pjesa A hapet me grupin e trombave, më pas përgjigjet grupi i tunxhit në harmoni." },
+            { q: "10. Në çfarë kohe është marshi në Pjesën C të Uverturës 'Kalorësi i shndritshëm'?", opts: ["3/4", "4/4", "6/8"], correct: 2, exp: "Pjesa C paraqet një marsh në kohën 6/8, ku dy trombat luajnë melodinë të shoqëruara nga orkestra." }
+        ];
+
+        let quizScore = 0;
+        let answeredCount = 0;
+
+        function renderQuiz() {
+            quizScore = 0; answeredCount = 0;
+            const scoreEl = document.getElementById('quiz-score');
+            const barEl = document.getElementById('quiz-progress-bar');
+            const container = document.getElementById('quiz-container');
+            if (!container) return;
+            if (scoreEl) scoreEl.textContent = `Rezultati: 0 / ${quizData.length}`;
+            if (barEl) barEl.style.width = '0%';
+            container.innerHTML = quizData.map((item, qi) => `
+                <div class="p-5 rounded-xl bg-cream border border-cream-dark" id="q-box-${qi}">
+                    <p class="font-bold text-ink text-sm sm:text-base mb-3">${item.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        ${item.opts.map((opt, oi) => `
+                            <button onclick="answerQuiz(${qi}, ${oi})" id="q-${qi}-o-${oi}" class="text-left px-3.5 py-2.5 rounded-lg bg-white border border-cream-dark hover:border-bordo text-xs sm:text-sm font-medium transition-all">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <p id="q-exp-${qi}" class="hidden mt-3 text-xs p-3 rounded-lg bg-white border-l-4"></p>
+                </div>
+            `).join('');
+        }
+
+        function answerQuiz(qi, oi) {
+            const box = document.getElementById(`q-box-${qi}`);
+            if (box.dataset.answered) return;
+            box.dataset.answered = "true";
+            answeredCount++;
+
+            const item = quizData[qi];
+            const isCorrect = oi === item.correct;
+            if (isCorrect) quizScore++;
+
+            item.opts.forEach((_, idx) => {
+                const btn = document.getElementById(`q-${qi}-o-${idx}`);
+                btn.disabled = true;
+                if (idx === item.correct) btn.className = "text-left px-3.5 py-2.5 rounded-lg bg-emerald-600 text-white font-semibold text-xs sm:text-sm border border-emerald-700";
+                else if (idx === oi && !isCorrect) btn.className = "text-left px-3.5 py-2.5 rounded-lg bg-rose-600 text-white font-semibold text-xs sm:text-sm border border-rose-700";
+            });
+
+            const exp = document.getElementById(`q-exp-${qi}`);
+            exp.classList.remove('hidden');
+            exp.className = `mt-3 text-xs p-3 rounded-lg bg-white border-l-4 ${isCorrect ? 'border-emerald-600 text-emerald-900' : 'border-rose-600 text-rose-900'}`;
+            exp.innerHTML = `<strong>${isCorrect ? 'Saktë!' : 'Jo saktë.'}</strong> ${item.exp}`;
+            document.getElementById('quiz-score').textContent = `Rezultati: ${quizScore} / ${quizData.length}`;
+            const barEl = document.getElementById('quiz-progress-bar');
+            if (barEl) barEl.style.width = `${Math.round((answeredCount / quizData.length) * 100)}%`;
+        }
+
+        function resetQuiz() { renderQuiz(); }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderFlashcards();
+            renderQuiz();
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved && textarea) { textarea.value = saved; updateCounters(); }
+            } catch (e) {}
+        });
+    </script>
+</body>
+</html>
